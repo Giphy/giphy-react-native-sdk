@@ -1,14 +1,13 @@
 import { execSync } from 'child_process'
 import { jestExpect } from '@jest/expect'
 
-import { fetchTrendingId, wait } from './utils'
+import { fetchTrendingId, unreleasedAndroidPlayers, wait } from './utils'
 
 const GIF_ID = '3o6gbbuLW76jkt8vIc'
 const MISSING_ID = 'noSuchGiphyMediaId000'
 const LOAD_TIMEOUT = 30_000
 const NO_EVENT_WAIT = 5_000
 // ExoPlayer logs these when a player is created and released.
-const EXO_PLAYER_INIT_LOG = /ExoPlayerImpl: Init [0-9a-f]+ \[ExoPlayerLib/
 const EXO_PLAYER_RELEASE_LOG = /ExoPlayerImpl: Release [0-9a-f]+ \[ExoPlayerLib/
 
 const byID = (id: string) => element(by.id(id))
@@ -191,7 +190,7 @@ describe('Media Views', () => {
     jestExpect(released).toBe(true)
   })
 
-  it('should not start playback when a video view unmounts before its media loads', async () => {
+  it('should not leave playback running after a video view is quickly replaced', async () => {
     const isIos = device.getPlatform() === 'ios'
     await byID('media-tests_id-input').replaceText(await fetchTrendingId('clips'))
     await byID('media-tests_id-input').tapReturnKey()
@@ -199,7 +198,9 @@ describe('Media Views', () => {
     if (!isIos) {
       adb('logcat -c')
     }
-    // The video view is replaced 50 ms after it mounts, while it still looks up its media.
+    // Replace the view after 50 ms. The response may arrive before or after that:
+    // an early response may create a player, but it must be released on unmount.
+    // A late response must not leave a new player alive after the view is dropped.
     await byID('media-tests_video-then-media').tap()
     await waitFor(byID('media-tests_media-view')).toBeVisible().withTimeout(5000)
     await wait(NO_EVENT_WAIT * 2)
@@ -207,7 +208,7 @@ describe('Media Views', () => {
     if (isIos) {
       jestExpect(iosPlayingPlayers(since)).toEqual([])
     } else {
-      jestExpect(adb('logcat -d -s ExoPlayerImpl:I')).not.toMatch(EXO_PLAYER_INIT_LOG)
+      jestExpect(unreleasedAndroidPlayers(adb('logcat -d -s ExoPlayerImpl:I'))).toEqual([])
     }
   })
 })

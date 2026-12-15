@@ -93,8 +93,8 @@ export function MediaViewTests() {
     setShown({ kind, id: mediaId.trim() })
   }
 
-  // Shows each step 50 ms after the previous one, so a view gets new media (or is replaced)
-  // before it has loaded the old one.
+  // Shows each step 50 ms after the previous one, exercising a view that gets new
+  // media (or is replaced) while loading. A fast request may finish before the next step.
   // The status shows what the last step reports.
   const showQuickly = (steps: Shown[]) => {
     steps.forEach((step, index) =>

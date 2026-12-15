@@ -41,6 +41,7 @@ export function MediaGridSample(props: MediaGridSampleProps) {
   return (
     <View {...viewProps}>
       <TextInput
+        autoCorrect={false}
         autoFocus={false}
         onFocus={() => setSearchVisible(true)}
         onTouchEnd={() => setSearchVisible(true)}
@@ -51,6 +52,7 @@ export function MediaGridSample(props: MediaGridSampleProps) {
       />
       <Dialog visible={searchVisible} onRequestClose={() => setSearchVisible(false)}>
         <TextInput
+          autoCorrect={false}
           autoFocus
           onChangeText={setSearchQuery}
           placeholder="Search..."
