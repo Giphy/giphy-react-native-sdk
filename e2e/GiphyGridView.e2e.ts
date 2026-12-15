@@ -31,13 +31,13 @@ describe('Giphy Grid View', () => {
 
   test('should select a gif from the search results', async () => {
     await showGiphyGrid()
-    wait(1000)
+    await wait(1000)
     await expectToMatchImageSnapshot(device.takeScreenshot('Default'))
 
     // Search sticker
     await getGPHGridSearchInput().replaceText(STABLE_SEARCH_TERMS.sticker)
     await getGPHGridSearchInput().tapReturnKey()
-    wait(1000)
+    await wait(1000)
     await expectToMatchImageSnapshot(device.takeScreenshot('Search Result'), {
       failureThreshold: 0.03,
     })

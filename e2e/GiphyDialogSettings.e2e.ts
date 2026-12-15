@@ -4,6 +4,7 @@ import { jestExpect } from '@jest/expect'
 import { GiphyContentType } from '../src/dto/giphyContentType'
 import { GiphyThemePreset } from '../src/dto/giphyThemePreset'
 import {
+  androidClassName,
   expectToMatchImageSnapshot,
   getElWidth,
   getGPHDialogSearchField,
@@ -204,8 +205,8 @@ function getGPHDialogTouchInterceptor() {
   }
   return element(
     by
-      .type('com.giphy.sdk.ui.views.GPHTouchInterceptor')
-      .withAncestor(by.type('com.giphy.sdk.ui.views.dialogview.GiphyDialogView'))
+      .type(androidClassName('com.giphy.sdk.ui.views.GPHTouchInterceptor'))
+      .withAncestor(by.type(androidClassName('com.giphy.sdk.ui.views.dialogview.GiphyDialogView')))
   )
 }
 
@@ -213,7 +214,7 @@ function getGPHDialogMediaCell() {
   if (device.getPlatform() === 'ios') {
     return element(by.type('GiphyUISDK.GPHMediaCell'))
   }
-  return element(by.type('com.giphy.sdk.ui.views.GifView'))
+  return element(by.type(androidClassName('com.giphy.sdk.ui.views.GifView')))
 }
 
 function getGPHDialogConfirmationButton() {
@@ -227,14 +228,14 @@ function getGPHTabBar() {
   if (device.getPlatform() === 'ios') {
     return element(by.type('GiphyUISDK.GPHTabBar'))
   }
-  return element(by.type('com.giphy.sdk.ui.views.GPHMediaTypeView'))
+  return element(by.type(androidClassName('com.giphy.sdk.ui.views.GPHMediaTypeView')))
 }
 
 function getSuggestionBar() {
   if (device.getPlatform() === 'ios') {
     return element(by.type('UICollectionView').withDescendant(by.type('GiphyUISDK.GPHTermSuggestionCell')))
   }
-  return element(by.type('com.giphy.sdk.ui.views.GPHSuggestionsView'))
+  return element(by.type(androidClassName('com.giphy.sdk.ui.views.GPHSuggestionsView')))
 }
 
 function getDynamicTextLabel() {
@@ -242,7 +243,9 @@ function getDynamicTextLabel() {
     return element(by.type('GiphyUISDK.GPHTextSuggestionCell'))
   }
   return element(
-    by.type('android.widget.LinearLayout').withAncestor(by.type('com.giphy.sdk.ui.views.GPHSuggestionsView'))
+    by
+      .type('android.widget.LinearLayout')
+      .withAncestor(by.type(androidClassName('com.giphy.sdk.ui.views.GPHSuggestionsView')))
   ).atIndex(0)
 }
 
