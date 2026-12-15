@@ -1,5 +1,18 @@
 
 
+# 7.0.1 (2026-12-15)
+
+### Native SDKs
+* Giphy Android SDK [v2.5.4](https://github.com/Giphy/giphy-android-sdk/releases/tag/v2.5.4)
+* Giphy iOS SDK [v2.4.0](https://github.com/Giphy/giphy-ios-sdk/releases/tag/v2.4.0)
+
+
+### Documentation
+* Add the full 7.0.0 notes to the changelog ([5bee1d2](https://github.com/Giphy/giphy-react-native-sdk/commit/5bee1d24b0d967bd83a9f01dfcfee4011a308bb2))
+
+### Build System
+* [deps] Bump Android SDK version from 2.5.2 to 2.5.4 ([d4a9797](https://github.com/Giphy/giphy-react-native-sdk/commit/d4a97977fe68ba9365304b0837b8123a501c6d76))
+
 # 7.0.0 (2026-11-10)
 
 ### Native SDKs
